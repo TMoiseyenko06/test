@@ -1,0 +1,61 @@
+# ==========================================================================
+# Tunable knobs for the pipeline. Copy to config.yaml to override defaults.
+# Everything here is safe to edit; nothing secret lives in this file.
+# ==========================================================================
+
+research:
+  # Seed categories/keywords the niche discovery starts from. The LLM expands
+  # each of these into concrete long-tail niches to evaluate.
+  seed_keywords:
+    - "digital planner"
+    - "printable wall art"
+    - "resume template"
+    - "wedding invitation template"
+    - "budget spreadsheet"
+    - "svg bundle"
+    - "kids activity printable"
+    - "social media template"
+
+  # How many candidate niches to keep after LLM expansion, before scoring.
+  max_candidates: 40
+
+  # How many Etsy active listings to sample per keyword to gauge competition.
+  etsy_sample_size: 100
+
+  # Weights for the opportunity score (higher score = better opportunity).
+  # demand up, competition down, price up, favorites-per-listing up.
+  scoring_weights:
+    demand: 0.40          # Google Trends interest
+    competition: 0.30     # inverse of active listing count (less = better)
+    price: 0.15           # higher avg price = more $ per sale
+    engagement: 0.15      # favorites per listing (buyer interest signal)
+
+  # Only surface niches whose opportunity score clears this bar.
+  min_opportunity_score: 0.55
+
+products:
+  type: "wall_art"          # wall_art | canva | pdf_printable
+  # Physical print sizes to include in a wall-art bundle (inches, ratio-safe).
+  wall_art_sizes:
+    - [24, 36]              # 2:3
+    - [16, 24]
+    - [12, 18]
+    - [8, 12]
+    - [20, 28]              # ISO A-series-ish (also export A1..A4 separately)
+  image_model_size: "1024x1536"   # generation aspect close to 2:3
+  bundle_format: "zip"       # zip of PNGs + a printing instructions PDF
+
+etsy:
+  # Fixed listing metadata applied to every generated draft.
+  quantity: 999
+  who_made: "i_did"
+  when_made: "made_to_order"
+  is_supply: false
+  # Etsy taxonomy id for "Digital Prints" — verify with the taxonomy endpoint
+  # for your shop's region. 2078 is commonly Art & Collectibles > Prints > Digital.
+  taxonomy_id: 2078
+  currency: "USD"
+  # Price is chosen per-niche by the LLM within these guardrails.
+  price_min: 3.50
+  price_max: 12.00
+  tags_max: 13              # Etsy allows up to 13 tags

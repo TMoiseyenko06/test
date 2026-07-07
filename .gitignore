@@ -1,0 +1,22 @@
+# Secrets & tokens
+.env
+*.token.json
+etsy_tokens.json
+
+# Generated data / product outputs
+data/
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

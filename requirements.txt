@@ -1,0 +1,15 @@
+# Core
+requests>=2.31
+python-dotenv>=1.0
+pyyaml>=6.0
+tenacity>=8.2          # retry/backoff for flaky external APIs
+
+# Research / demand signals
+pytrends>=4.9          # unofficial Google Trends client (demand proxy)
+
+# Product generation
+Pillow>=10.0           # image resizing / multi-size bundles
+reportlab>=4.0         # PDF bundles for printables
+
+# Nice-to-have CLI ergonomics
+rich>=13.0             # pretty tables + logging in the terminal

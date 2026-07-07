@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etsy-niche-automation"
+version = "0.1.0"
+description = "Find under-served Etsy digital-product niches, generate the missing product with an LLM, and create draft listings."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "tenacity>=8.2",
+    "pytrends>=4.9",
+    "Pillow>=10.0",
+    "reportlab>=4.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+etsy-automation = "etsy_automation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
